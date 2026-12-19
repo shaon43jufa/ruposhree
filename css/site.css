@@ -210,8 +210,11 @@ html.js:not(.loaded):not(.static) .nav { opacity: 0; }
     transition: grid-template-rows 0.6s var(--ease-out), visibility 0.6s;
   }
   .nav.open .nav-body { grid-template-rows: 1fr; visibility: visible; }
-  .nav-inner { display: block; min-height: 0; overflow: hidden; padding: 4px 20px 18px; }
-  .nav-brand { display: block; margin: 0 0 18px; font-size: 1.3rem; }
+  /* No padding on the collapsing wrapper (it would keep ~22px of height when closed);
+     the padding sits on its contents instead, so the closed button is a true circle. */
+  .nav-inner { display: block; min-height: 0; overflow: hidden; padding: 0; }
+  .nav-brand { display: block; margin: 4px 20px 18px; font-size: 1.3rem; }
+  .nav-inner nav { padding: 0 20px 18px; }
 }
 
 /* ---------- Hero ---------- */
