@@ -265,6 +265,9 @@ html.js:not(.loaded):not(.static) .nav { opacity: 0; }
 .corner.br { right: var(--pad); bottom: 32px; }
 
 /* ---------- Band (slanted, the vocabulary of the work) ---------- */
+/* The band bleeds 6vw past each edge and is tilted, so it made the page wider than the
+   screen on phones (a pinch-zoom out showed the extra strip). Clip it at the page edge. */
+main { overflow-x: hidden; overflow-x: clip; }
 .band {
   background: var(--ink);
   color: var(--ground);
