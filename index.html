@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ruposhree Hajong — Portfolio</title>
   <meta name="description" content="Ruposhree Hajong is an indigenous visual artist from the Garo Hills of Netrokona, Bangladesh. Painting, installation, weaving and stitched canvas drawn from Hajong stories, textiles and rituals.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -32,16 +33,23 @@
   </div>
 
   <header class="nav">
-    <a href="#top" class="mono">Ruposhree Hajong</a>
-    <nav aria-label="Main">
-      <ul class="mono">
-        <li><a href="#top" aria-current="page">Home</a></li>
-        <li><a href="#biography">Bio</a></li>
-        <li><a href="#tale">Tale</a></li>
-        <li><a href="#works">Works</a></li>
-        <li><a href="#connect">Connect</a></li>
-      </ul>
-    </nav>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-body" aria-label="Open menu">
+      <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+    <div class="nav-body" id="nav-body">
+      <div class="nav-inner">
+        <a href="#top" class="nav-brand">Ruposhree Hajong</a>
+        <nav aria-label="Main">
+          <ul class="mono">
+            <li><a href="#top" aria-current="page">Home</a></li>
+            <li><a href="#biography">Bio</a></li>
+            <li><a href="#tale">Tale</a></li>
+            <li><a href="#works">Works</a></li>
+            <li><a href="#connect">Connect</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
   </header>
 
   <main>
@@ -553,8 +561,13 @@ Maya jase mas mara jakha khalai niya.</p>
                 <dd><a href="mailto:ruposhreehajong@gmail.com">ruposhreehajong@gmail.com</a></dd>
                 <dt class="mono">Phone</dt>
                 <dd><a href="tel:+8801856156620">+880 1856 156620</a></dd>
+                <!--
                 <dt class="mono">LinkedIn</dt>
-                <dd><a href="https://www.linkedin.com/in/ruposhree-hajong" target="_blank" rel="noopener">ruposhree-hajong</a></dd>
+                <dd>Ruposhree Hajong</dd>
+                <dt class="mono">Instagram</dt>
+                <dd><a href="https://www.instagram.com/ruposhree-hajong" target="_blank" rel="noopener">@ruposhree-hajong</a></dd>
+                -->
+
               </dl>
             </div>
           </div>

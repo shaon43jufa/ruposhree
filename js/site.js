@@ -12,6 +12,7 @@
   var loader = document.getElementById('loader');
 
   initTabs();
+  initNav();
   initNavHide();
   initScrollSpy();
 
@@ -63,12 +64,14 @@
       }
     });
 
+    // The site's start states are applied when the curtain starts to lift, so the
+    // content is never visible before its entrance animation begins.
     gsap.timeline({
       delay: 2.0,
-      onComplete: function () { loader.remove(); startSite(); }
+      onComplete: function () { loader.remove(); }
     })
       .to('#loader svg', { opacity: 0, duration: 0.5, ease: 'power2.out' })
-      .to(loader, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '-=0.1');
+      .to(loader, { yPercent: -100, duration: 1.1, ease: 'expo.inOut', onStart: startSite }, '-=0.1');
   } else {
     startSite();
   }
@@ -221,10 +224,12 @@
     pairs.forEach(function (p) { io.observe(p.el); });
   }
 
-  // ---------- Nav: slides away when scrolling down, returns when scrolling up ----------
+  // ---------- Desktop nav bar: slides away when scrolling down, returns when scrolling up ----------
+  // (On mobile the round button stays put, so this only runs on wide screens.)
   function initNavHide() {
     var nav = document.querySelector('.nav');
     if (!nav) return;
+    var desktop = window.matchMedia('(min-width: 901px)');
     var lastY = window.pageYOffset;
     var ticking = false;
 
@@ -234,12 +239,43 @@
       window.requestAnimationFrame(function () {
         var y = window.pageYOffset;
         var delta = y - lastY;
-        if (y < 80 || delta < -6) nav.classList.remove('is-hidden');
+        if (!desktop.matches || y < 80 || delta < -6) nav.classList.remove('is-hidden');
         else if (delta > 6 && y > 200) nav.classList.add('is-hidden');
         lastY = y;
         ticking = false;
       });
     }, { passive: true });
+  }
+
+  // ---------- Nav: a round button at top right that expands into the menu (mobile) ----------
+  function initNav() {
+    var nav = document.querySelector('.nav');
+    var toggle = document.querySelector('.nav-toggle');
+    if (!nav || !toggle) return;
+
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!nav.classList.contains('open'));
+    });
+
+    // Close after choosing a link, on Escape, or on a click anywhere outside the menu
+    nav.querySelectorAll('.nav-body a').forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false);
+    });
   }
 
   // ---------- Works page: series tabs (keyboard accessible, linkable with #weaving etc.) ----------
