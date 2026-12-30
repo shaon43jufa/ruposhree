@@ -249,7 +249,7 @@ html.js:not(.loaded):not(.static) .nav { opacity: 0; }
 .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.24em; margin-bottom: -0.18em; }
 .hero-title .line > span { display: inline-block; }
 .hero-lede {
-  max-width: 34ch;
+  max-width: 48ch;
   color: var(--ink-soft);
   font-size: clamp(1.05rem, 1.3vw, 1.25rem);
   margin: 0;
@@ -333,12 +333,9 @@ main { overflow-x: hidden; overflow-x: clip; }
 }
 .practice li { border: 1px solid var(--ink); border-radius: 999px; padding: 8px 16px; }
 
-/* 02 Story (pinned on desktop) */
-.story-intro {
-  max-width: 54ch;
-  margin-bottom: clamp(60px, 10vh, 100px);
-}
-.story-intro p { margin: 0 0 1em; font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
+/* The Story of Hajong Tale: an artwork in Works, followed by its verses (pinned on desktop) */
+.tale { min-width: 0; }
+.tale .story-pin { margin-top: clamp(60px, 10vh, 100px); }
 .story-pin {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -368,18 +365,8 @@ main { overflow-x: hidden; overflow-x: clip; }
     transform: translateY(-50%);
   }
 }
-.oral {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(40px, 6vw, 100px);
-  align-items: start;
-  margin-top: clamp(80px, 14vh, 140px);
-}
-.oral p { max-width: 48ch; margin: 0 0 1em; }
-.oral figure { margin: 0 0 18px; overflow: hidden; }
-.oral figure img { width: 100%; height: auto; }
 
-/* Works (02–09) */
+/* 02 Works. Captions run: year, title, gallery, medium and size, description. */
 .works { display: grid; gap: clamp(100px, 16vh, 160px); }
 .work {
   display: grid;
@@ -399,8 +386,9 @@ main { overflow-x: hidden; overflow-x: clip; }
   margin: 14px 0 12px;
 }
 .work-meta .mono { color: var(--ink-soft); margin: 0; }
-.work-meta .exh { color: var(--ink-soft); font-style: italic; margin: 0 0 1em; }
+.work-meta .exh { color: var(--ink-soft); font-style: italic; margin: 0 0 0.6em; }
 .work-meta p { max-width: 46ch; margin: 0 0 1em; }
+.work-meta .spec { margin-bottom: 1.8em; }
 .quote {
   font-size: clamp(1.2rem, 1.8vw, 1.6rem);
   line-height: 1.35;
@@ -425,7 +413,8 @@ main { overflow-x: hidden; overflow-x: clip; }
 }
 .gallery .frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 .gallery figcaption { margin-top: 16px; }
-.gallery figcaption .title { font-size: 1.45rem; line-height: 1.1; margin: 0 0 6px; }
+.gallery figcaption .title { font-size: 1.45rem; line-height: 1.1; margin: 6px 0 8px; }
+.gallery figcaption .exh { color: var(--ink-soft); font-style: italic; margin: 0 0 6px; }
 .gallery figcaption .mono { color: var(--ink-soft); margin: 0; }
 
 /* Strips and pairs */
@@ -461,17 +450,31 @@ main { overflow-x: hidden; overflow-x: clip; }
 .timeline .what { font-size: clamp(1rem, 1.2vw, 1.12rem); }
 .timeline .what small { display: block; color: var(--ink-soft); font-size: 0.92rem; }
 
-.two-col {
+.feature-head { margin-top: 0; }
+
+/* 03 CV: heading on the left, entries on the right */
+.cv-block {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: clamp(28px, 5vw, 88px);
+  align-items: start;
+}
+.cv-block + .cv-block { margin-top: clamp(72px, 11vh, 120px); }
+.cv-block .sub { margin: 0; position: sticky; top: 110px; }
+.cv-body { min-width: 0; }
+.cv-feature { margin-bottom: clamp(36px, 6vh, 56px); }
+.cv-feature figure { margin: 0 0 22px; }
+.cv-feature img { width: 100%; }
+.cv-feature .work-meta p { max-width: 60ch; }
+
+/* 04 Connect */
+.connect {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(40px, 6vw, 100px);
   align-items: start;
-  margin-top: clamp(80px, 14vh, 140px);
 }
-.two-col h3 { font-weight: 300; font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin: 0 0 28px; line-height: 1.1; }
-.feature-head { margin-top: 0; }
-
-/* 09 Contact */
+.connect .display { margin: 0; }
 .contact-card {
   border-top: 1px solid var(--ink);
   padding-top: 24px;
@@ -709,7 +712,7 @@ main { overflow-x: hidden; overflow-x: clip; }
   background: rgba(28, 32, 51, 0.05);
 }
 .card img { width: 100%; height: 100%; object-fit: cover; }
-.card h3 { font-weight: 300; font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.1; margin: 0 0 10px; }
+.card h4 { font-weight: 300; font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.1; margin: 0 0 10px; }
 .card p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
 
 /* ---------- Responsive ---------- */
@@ -718,8 +721,9 @@ main { overflow-x: hidden; overflow-x: clip; }
   .hero-img { height: 62vh; }
   .corner.br { display: none; }
   .bio,
-  .oral,
-  .two-col { grid-template-columns: 1fr; }
+  .cv-block,
+  .connect { grid-template-columns: 1fr; }
+  .cv-block .sub { position: static; }
   .portrait { min-height: 0; aspect-ratio: 4 / 5; }
   .story-pin { grid-template-columns: 1fr; min-height: 0; }
   .story-scene { height: 52vh; }

@@ -117,7 +117,7 @@
       }
     });
 
-    // Tale page: pinned chapter, verses swap as you scroll (desktop only)
+    // The Story of Hajong Tale (in Works): pinned, verses swap as you scroll (desktop only)
     if (document.querySelector('.story-pin')) {
       ScrollTrigger.matchMedia({
         '(min-width: 900px)': function () {
@@ -141,6 +141,9 @@
               tl.to(p, { opacity: 0, y: -40, duration: 1, ease: 'none' }, '+=0.4');
             }
           });
+
+          // Hold the last verse for a moment before the section lets go
+          tl.to({}, { duration: 0.4 });
 
           tl.fromTo('.story-scene img', { scale: 1.15 }, { scale: 1, duration: tl.duration(), ease: 'none' }, 0);
         }
@@ -198,6 +201,11 @@
     }
 
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    // Late web fonts change text heights, which moves the pinned section's start point.
+    // (Images carry width/height in the HTML, so they reserve their space up front.)
+    if (document.fonts && document.fonts.status !== 'loaded') {
+      document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+    }
   }
 
   // ---------- Homepage menu: highlights the section in view (in-page links only) ----------
